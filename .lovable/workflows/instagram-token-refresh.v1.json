@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.1.0",
+  "workflowId": "instagram-token-refresh",
+  "description": "Checks every week when the Instagram access key expires and renews it only when that date is near.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "instagram-token-refresh-weekly",
+      "schedule": {
+        "cadence": {
+          "weekly": {
+            "days": [
+              "WORKFLOW_MANIFEST_WEEKDAY_V1_MONDAY"
+            ],
+            "hours": [
+              4
+            ]
+          }
+        },
+        "timeZone": "Europe/Madrid",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Check Instagram access",
+        "step": {
+          "stepId": "refresh-token",
+          "description": "Checks the token expiry with Meta, renews it only when it is close to expiry, and stores the refreshed token privately.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 5000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}

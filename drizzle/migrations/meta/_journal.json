@@ -8,6 +8,27 @@
       "when": 1792549942938,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797706875579,
+      "tag": "0001_create_instagram_token",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797707522093,
+      "tag": "0002_tighten_contact_submissions_insert",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797708762532,
+      "tag": "0003_instagram_token_unified_login",
+      "breakpoints": true
     }
   ]
 }
