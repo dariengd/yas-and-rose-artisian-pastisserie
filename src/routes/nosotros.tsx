@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { POSTS } from "@/lib/site";
 import { SectionTitle } from "@/components/site/Section";
 
 const TITLE = "Nosotros — Yas&Rose, pastelería artesanal en Benidorm";
@@ -35,7 +34,12 @@ function About() {
         <h1 className="mx-auto mt-4 max-w-3xl px-4 font-serif text-4xl md:text-6xl">Pequeños placeres, grandes momentos</h1>
       </section>
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-20 md:grid-cols-2">
-        <img src={POSTS[2]!.image} alt="Interior alveolado de un croissant artesanal Yas&Rose" className="aspect-square w-full object-cover shadow-elegant" />
+        <img
+          src="/images/nosotros-premio-benidorm.jpg"
+          alt="Los propietarios de Yas&Rose reciben un premio en el concurso de tartas de queso de Benidorm."
+          loading="lazy"
+          className="aspect-square w-full object-cover object-top shadow-elegant"
+        />
         <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
           <p>Yas&amp;Rose nace de la pasión por la pastelería artesanal, el amor por los pequeños detalles y el deseo de convertir cada creación en una experiencia especial.</p>
           <p>Elaboramos productos artesanales con dedicación, creatividad e ingredientes de calidad, desde croissants y brioches hasta tartas personalizadas y dulces de autor.</p>
